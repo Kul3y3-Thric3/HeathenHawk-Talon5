@@ -119,7 +119,7 @@ void viewFile(const char* name) {
 }
 
 void mode_sd_browser() {
-    bool sdMounted = SD.begin();
+    bool sdMounted = hhSdBegin();
     if (sdMounted) loadDir("/");
     renderBrowser(sdMounted);
     selectedIdx = 0; scrollIdx = 0;

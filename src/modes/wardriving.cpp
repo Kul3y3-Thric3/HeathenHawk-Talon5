@@ -244,7 +244,7 @@ void mode_wardriving() {
     gpsActive=false;curLat=0;curLon=0;
 
     loadWigleCredentials();
-    sdReady=SD.begin();
+    sdReady=hhSdBegin();
 
     if (sdReady&&!SD.exists("/wigle_log.csv")) {
         File f=SD.open("/wigle_log.csv",FILE_WRITE);

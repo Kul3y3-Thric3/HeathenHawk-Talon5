@@ -96,7 +96,7 @@ void showDeviceInfo() {
 }
 
 void mode_settings() {
-    bool sdMounted = SD.begin();
+    bool sdMounted = hhSdBegin();
 
     auto render = [&]() {
         Display::clear(HH_DARK);

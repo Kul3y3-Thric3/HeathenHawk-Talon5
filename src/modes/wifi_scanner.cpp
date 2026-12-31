@@ -223,7 +223,7 @@ void mode_wifi_scanner() {
     selectedNet = -1;
     memset(networks, 0, sizeof(networks));
 
-    sdReady = SD.begin();
+    sdReady = hhSdBegin();
 
     renderWifiList();
 

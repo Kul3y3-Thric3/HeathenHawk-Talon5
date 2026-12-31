@@ -7,10 +7,11 @@
 #include <Arduino.h>
 #include <M5Unified.h>
 #include <SD.h>
+#include <SPI.h>
 #include "pins.h"
-#include "src/display/display_driver.h"
-#include "src/comms/comms_manager.h"
-#include "src/hawk/hawk_pet.h"
+#include "display/display_driver.h"
+#include "comms/comms_manager.h"
+#include "hawk/hawk_pet.h"
 
 #define HH_VERSION  "v1.0.0-talon5"
 
@@ -218,10 +219,15 @@ void setup() {
     delay(500);
     M5.begin();
     M5.Power.setExtOutput(true);
+    // FIX Touch: Arduino-SD belegte sonst die Variant-SPI-Defaults (MOSI=GPIO32),
+    // und GPIO32 ist die Touch-I2C-SCL -> Touch stirbt beim ersten hhSdBegin().
+    // Globalen SPI EINMAL auf die echten Tab5-microSD-Pins legen; ein bereits
+    // initialisierter SPI wird von hhSdBegin() (SPIClass::begin: "if(_spi) return")
+    // nicht neu bepinnt, GPIO32 bleibt damit Touch-SCL.
+    SPI.begin(43 /*SCK/CLK*/, 39 /*MISO/D0*/, 44 /*MOSI/CMD*/, 42 /*SS/D3*/);
     Serial.begin(115200);
     delay(300);
     Serial.println("\n[Talon5] Booting...");
-    Serial.printf("[Touch] driver ptr: %p\n", M5.Display.touch());
 
     Display::begin();
     Display::playBootAnimation();
@@ -234,7 +240,7 @@ void setup() {
     int32_t bx = (Display::width()-bw)/2;
     int32_t by = Display::height()/2 - 10;
 
-    sdReady = SD.begin();
+    sdReady = hhSdBegin();
     Display::drawProgressBar(bx, by, bw, 20, 40, HH_TEAL);
 
     Comms::begin();
