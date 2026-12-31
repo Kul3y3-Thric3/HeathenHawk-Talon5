@@ -229,7 +229,7 @@ void renderPortal2() {
 void mode_evil_portal() {
     credCount=0;running=false;needRedraw=true;
     memset(creds,0,sizeof(creds));
-    sdReady=SD.begin();
+    sdReady=hhSdBegin();
 
     // Pick SSID
     struct {const char* name;} ssidOpts[]={

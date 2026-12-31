@@ -183,7 +183,7 @@ void renderFlock2() {
 void mode_flockyou() {
     camCount=0;scanning=false;needRedraw=true;
     memset(cams,0,sizeof(cams));
-    sdReady=SD.begin();
+    sdReady=hhSdBegin();
 
     BLEDevice::init("HH");
     BLEScan* pScan=BLEDevice::getScan();

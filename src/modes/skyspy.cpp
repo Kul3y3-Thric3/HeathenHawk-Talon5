@@ -130,7 +130,7 @@ void renderSky2() {
 void mode_skyspy() {
     droneCount=0;scanning=false;needRedraw=true;
     memset(drones,0,sizeof(drones));
-    sdReady=SD.begin();
+    sdReady=hhSdBegin();
 
     BLEDevice::init("HH");
     BLEScan* pScan=BLEDevice::getScan();

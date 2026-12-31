@@ -653,7 +653,7 @@ void showTagDetail(int8_t idx) {
 void mode_nfc() {
     tagCount=0;scanning=false;needRedraw=true;lastTagIdx=-1;
     memset(tags,0,sizeof(tags));
-    sdReady=SD.begin();
+    sdReady=hhSdBegin();
 
     Wire.begin(53,54,400000);
 

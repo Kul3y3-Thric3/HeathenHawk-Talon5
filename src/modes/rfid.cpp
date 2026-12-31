@@ -899,7 +899,7 @@ void showCardDetail(int8_t idx) {
 void mode_rfid() {
     cardCount=0;scanning=false;needRedraw=true;lastCardIdx=-1;
     memset(cards,0,sizeof(cards));
-    sdReady=SD.begin();
+    sdReady=hhSdBegin();
 
     Wire.begin(53,54,400000);
     rfid.PCD_Init();

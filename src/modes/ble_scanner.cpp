@@ -139,7 +139,7 @@ void renderBLEList2() {
 void mode_ble_scanner() {
     devCount=0; scrollIdx=0; scanning=false; needsRedraw=true;
     memset(devices,0,sizeof(devices));
-    sdReady=SD.begin();
+    sdReady=hhSdBegin();
 
     BLEDevice::init("HH");
     BLEScan* pScan = BLEDevice::getScan();
